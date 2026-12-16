@@ -1,18 +1,49 @@
 # rossoctl Agent Skills
 
-Agent Skills for GitHub PR review, local agent hosting, and HyperShift cluster
-lifecycle management. Each skill teaches an AI agent how to perform a specific
+Agent Skills for GitHub PR review, local agent hosting, HyperShift cluster lifecycle
+management, and the full rossoctl platform workflow suite. Each skill teaches an AI agent how to perform a specific
 task using shell scripts and structured instructions.
 
 Built to the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Skills
 
-| Skill | Description |
+The marketplace publishes **32 plugins**. Each plugin groups one skill family; install a family with `/plugin install <name>@rossoctl-agent-skills`.
+
+| Plugin | Description |
 |-------|-------------|
-| [github-pr-review](skills/github-pr-review/) | Automated PR review: conventions, security, CI status, inline comments |
-| [byo-rossoctl-cortex](skills/byo-rossoctl-cortex/) | Bring up a local rossoctl cortex (AuthBridge plugin pipeline) to host an agent; per-agent LiteLLM budget tracking isolated by env var |
-| [hypershift](skills/hypershift/) | Full HyperShift (hosted OpenShift on AWS) cluster lifecycle across 7 skills — setup, preflight, quotas, create/destroy, debug, TTL-based cleanup; also needs `aws`, `oc`, `ansible` |
+| [github-pr-review](skills/github-pr-review/) | Automated PR review — conventions, security, CI status, inline comments (1 skill) |
+| [byo-rossoctl-cortex](skills/byo-rossoctl-cortex/) | Bring up a local rossoctl cortex (AuthBridge plugin pipeline) to host an agent, with per-agent LiteLLM budget tracking (1 skill) |
+| [hypershift](skills/hypershift/) | Full HyperShift (hosted OpenShift on AWS) cluster lifecycle: setup, preflight, quotas, create/destroy, debug, and TTL-based cleanup (7 skills) |
+| [auth](skills/auth/) | Authentication and authorization patterns for Rossoctl services (4 skills) |
+| [ci](skills/ci/) | CI pipeline monitoring, status checks, and PR validation workflows (3 skills) |
+| [cve](skills/cve/) | CVE awareness — scan dependencies and code for vulnerabilities, audit docs for CVE leaks, plan responsible disclosure, block public leaks (3 skills) |
+| [design](skills/design/) | Architectural design workflows - research, propose, review, iterate (2 skills) |
+| [docs](skills/docs-review/) | AI-assisted documentation review for Rossoctl PRs — structure, accuracy, links, conciseness (1 skill) |
+| [genai](skills/genai/) | GenAI observability and instrumentation patterns (2 skills) |
+| [git](skills/git/) | Git operations including worktrees, branching, and repository management (5 skills) |
+| [github](skills/github/) | GitHub repository analysis - weekly reports, issue triage, PR health, CI trends (8 skills) |
+| [graph-loop](skills/graph-loop/) | TDD iteration loop across 4 environments (local Kind, custom HyperShift, CI Kind, CI HyperShift) with test matrix tracking and log analysis (1 skill) |
+| [helm](skills/helm/) | Helm chart development and debugging for Rossoctl (2 skills) |
+| [istio](skills/istio/) | Istio service mesh patterns for Rossoctl (3 skills) |
+| [k8s](skills/k8s/) | Kubernetes debugging and troubleshooting skills. Debug pods, check logs, verify platform health. (5 skills) |
+| [kind](skills/kind/) | Manage Kind (Kubernetes in Docker) clusters for local Rossoctl development and testing. (2 skills) |
+| [local](skills/local/) | Local development and testing workflows for Rossoctl. Full test suites for Kind and HyperShift. (3 skills) |
+| [meta](skills/meta/) | Skills for improving and maintaining skills (2 skills) |
+| [onboard](skills/onboard/) | Connect an orchestrated repo to rossoctl/rossoctl as the hub - clone, configure, apply standards (3 skills) |
+| [openshift](skills/openshift/) | OpenShift-specific operations including routes, operators, and platform features (4 skills) |
+| [orchestrate](skills/orchestrate/) | Enhance any repository with CI, tests, skills, and security through phased PRs - self-replicating (9 skills) |
+| [playwright-demo](skills/playwright-demo/) | Record narrated demo videos of the Rossoctl platform using Playwright and OpenAI TTS (3 skills) |
+| [rca](skills/rca/) | Root cause analysis workflows - systematic investigation of failures (4 skills) |
+| [release](skills/release/) | Full release lifecycle for Rossoctl — alpha, RC iteration loop, GA, and patch releases with multi-repo coordination (1 skill) |
+| [repo](skills/repo/) | Repository-specific conventions for PRs and issues (3 skills) |
+| [rossoctl](skills/rossoctl/) | Deploy and manage Rossoctl platform, operator, agents, and tools on Kubernetes. (6 skills) |
+| [sandbox](skills/sandbox-teleport/) | sandbox skills (1 skill) |
+| [session](skills/session/) | Claude Code session analytics - post stats to PRs/issues, extract to CSV (5 skills) |
+| [skills](skills/skills/) | Skill management - create, validate, and improve Claude Code skills (5 skills) |
+| [tdd](skills/tdd/) | Test-driven development workflows for Rossoctl - CI, HyperShift, and Kind (5 skills) |
+| [test](skills/test/) | Test writing, reviewing, and running for Rossoctl - smart router for test workflows (8 skills) |
+| [testing](skills/testing-kubectl-debugging/) | Common kubectl commands for debugging Rossoctl components (1 skill) |
 
 ## Installation
 
@@ -23,7 +54,7 @@ Built to the [Agent Skills specification](https://agentskills.io/specification).
 /plugin install <plugin-name>@rossoctl-agent-skills
 ```
 
-Available plugins are `github-pr-review`, `byo-rossoctl-cortex`, and `hypershift`.
+Core plugins: `github-pr-review`, `byo-rossoctl-cortex`, `hypershift`. The remaining 29 plugins hold the workflow suite moved from the `rossoctl/rossoctl` repository (`tdd`, `rca`, `ci`, `k8s`, `github`, `git`, `session`, `skills`, `test`, `release`, and more — see the table above). Skill names use hyphens (`tdd-kind`), not colons.
 For a standalone PR review:
 
 ```

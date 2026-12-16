@@ -8,6 +8,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- The complete Claude Code skills suite from `rossoctl/rossoctl` (104 skills): `auth`, `ci`, `cve`, `design`, `docs`, `genai`, `git`, `github`, `helm`, `istio`, `k8s`, `kind`, `local`, `meta`, `onboard`, `openshift`, `orchestrate`, `playwright-demo`, `rca`, `release`, `repo`, `rossoctl`, `sandbox`, `session`, `skills`, `tdd`, `test`, `testing`, plus `graph-loop` and `playwright-research`. Registered as 29 new plugins grouped by namespace.
+- Skill names converted from colon (`tdd:kind`) to hyphen (`tdd-kind`) form, so the tree checks out on Windows and WSL.
+- `session-analytics.py` and `tdd-debug-diagram.py` moved from `rossoctl/rossoctl`'s `.claude/scripts/` into `skills/session/scripts/` and `skills/tdd/scripts/`; skill invocations now use `${CLAUDE_PLUGIN_ROOT}`.
 - `github-pr-review`: claims check (§3.11) and opportunistic head-vs-base
   behavioral probes (§3.12). Findings require a concrete case, probes run only
   with tooling already present (never installed mid-review), and the review
@@ -22,6 +25,15 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   earlier findings. Docs-only PRs get a light review (links, checkable facts,
   obvious errors) without the §3.11 audit or §3.12 probes.
 
+### Changed
+
+- `tests/test-marketplace.sh` now asserts 32 plugins with unique names instead of the previous fixed list of three.
+- `skills/README.md` (the workflow-diagram hub) moved from `rossoctl/rossoctl` and retargeted to the hyphenated names.
+- Installation documentation directs RepoMan users to `rossoctl-repoman` and
+  describes migrating existing installs without deleting `~/.repoman/` state.
+- `github-pr-review` remains available here as a standalone plugin. HyperShift
+  and BYO Cortex skills are unaffected.
+
 ### Removed
 
 - RepoMan-specific skills and plugin entries: `repoman`, link-health scanner
@@ -31,13 +43,6 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   duplication and staleness.
 - The old bundled RepoMan engine, provenance stamp, and engine-vendoring script
   and test. Engine distribution and vendoring now belong to `rossoctl/repoman`.
-
-### Changed
-
-- Installation documentation directs RepoMan users to `rossoctl-repoman` and
-  describes migrating existing installs without deleting `~/.repoman/` state.
-- `github-pr-review` remains available here as a standalone plugin. HyperShift
-  and BYO Cortex skills are unaffected.
 
 ## [0.1.0] - 2026-10-23
 

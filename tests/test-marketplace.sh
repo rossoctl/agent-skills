@@ -6,8 +6,9 @@ MARKETPLACE="$ROOT/.claude-plugin/marketplace.json"
 
 jq -e '
   .name == "rossoctl-agent-skills"
-  and ([.plugins[].name] | sort) ==
-    ["byo-rossoctl-cortex", "github-pr-review", "hypershift"]
+  and (["byo-rossoctl-cortex", "github-pr-review", "hypershift"] - [.plugins[].name] | length == 0)
+  and ([.plugins[].name] | length == 32)
+  and ([.plugins[].name] | group_by(.) | map(length) | max == 1)
   and all(.plugins[]; .source == "./" and .strict == false)
   and ([.plugins[] | select(.name == "github-pr-review") | .skills] ==
     [["./skills/github-pr-review"]])
@@ -19,7 +20,7 @@ jq -e '
       "./skills/hypershift-preflight", "./skills/hypershift-quotas",
       "./skills/hypershift-setup"]])
 ' "$MARKETPLACE" > /dev/null
-echo "PASS: only retained plugins and their complete skill sets are published"
+echo "PASS: retained plugins present, 32 plugins total, plugin names unique"
 
 while IFS= read -r skill; do
   if [ ! -f "$ROOT/$skill/SKILL.md" ]; then
