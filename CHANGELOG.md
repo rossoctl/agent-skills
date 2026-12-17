@@ -6,6 +6,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- The complete Claude Code skills suite from `rossoctl/rossoctl` (104 skills): `auth`, `ci`, `cve`, `design`, `docs`, `genai`, `git`, `github`, `helm`, `istio`, `k8s`, `kind`, `local`, `meta`, `onboard`, `openshift`, `orchestrate`, `playwright-demo`, `rca`, `release`, `repo`, `rossoctl`, `sandbox`, `session`, `skills`, `tdd`, `test`, `testing`, plus `graph-loop` and `playwright-research`. Registered as 29 new plugins grouped by namespace.
+- Skill names converted from colon (`tdd:kind`) to hyphen (`tdd-kind`) form, so the tree checks out on Windows and WSL.
+- `session-analytics.py` and `tdd-debug-diagram.py` moved from `rossoctl/rossoctl`'s `.claude/scripts/` into `skills/session/scripts/` and `skills/tdd/scripts/`; skill invocations now use `${CLAUDE_PLUGIN_ROOT}`.
+- Fixed in the move: `skills-validate` and `skills-write` now require hyphen notation; `session-analytics.py`'s default skills directory resolves to `skills/` in the new layout; CONTRIBUTING and developer-doc links point at `rossoctl/rossoctl` URLs; stale colon references in `github-pr-review`, `hypershift-debug` and `skills-scan` retargeted to hyphen names.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

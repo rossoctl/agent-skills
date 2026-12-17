@@ -30,8 +30,8 @@ Automated code review workflow. Gathers PR data,
 analyzes the diff, checks against repo conventions and CI, drafts inline review
 comments, and posts a GitHub review after user approval.
 
-> **Companion skills.** This skill references other skills (`ci:status`,
-> `test:review`, `repo:pr`, `git:commit`, `github:prs`, `rca:ci`) as optional
+> **Companion skills.** This skill references other skills (`ci-status`,
+> `test-review`, `repo-pr`, `git-commit`, `github-prs`, `rca-ci`) as optional
 > pointers to deeper analysis. Those currently live in `rossoctl/rossoctl` and are
 > not bundled or required here — the review workflow in this file is
 > self-contained.
@@ -114,7 +114,7 @@ gh pr diff <number> > $LOG_DIR/pr-<number>.diff 2>&1; echo "EXIT:$?"
 gh pr checks <number>
 ```
 
-If checks are failing, delegate to `ci:status` for detailed analysis.
+If checks are failing, delegate to `ci-status` for detailed analysis.
 
 ### 1.4 Commit History
 
@@ -257,7 +257,7 @@ Apply rossoctl-specific review criteria **only for areas the PR touches**.
 | Imperative mood | "Add feature" not "Added feature" (advisory) |
 | Length | Subject line under 72 characters (advisory) |
 
-> Note: the `git:commit` skill documents an emoji-prefix style, but actual practice across the org (and the `pr-verifier-required` workflow) is the conventional prefixes above. Matching is case-insensitive (`fix:`, `Fix:`, and `FIX:` are all valid). Treat any prefix deviation as a **nit**, not a blocker. Only DCO sign-off is blocking.
+> Note: the `git-commit` skill documents an emoji-prefix style, but actual practice across the org (and the `pr-verifier-required` workflow) is the conventional prefixes above. Matching is case-insensitive (`fix:`, `Fix:`, and `FIX:` are all valid). Treat any prefix deviation as a **nit**, not a blocker. Only DCO sign-off is blocking.
 
 ```bash
 # Check sign-off on all PR commits
@@ -266,7 +266,7 @@ gh pr view <number> --json commits --jq '.commits[].messageBody' | grep -c 'Sign
 
 ### 3.2 PR Format
 
-Check against `repo:pr` conventions:
+Check against `repo-pr` conventions:
 
 | Check | Criteria |
 |-------|----------|
@@ -394,7 +394,7 @@ If the PR touches `.yaml`/`.yml` files:
 | Check | What |
 |-------|------|
 | Coverage | New features have corresponding tests |
-| Quality | Tests are assertive, no hidden skips (delegate to `test:review`) |
+| Quality | Tests are assertive, no hidden skips (delegate to `test-review`) |
 | E2E | User-facing changes have E2E coverage |
 
 ### 3.9 Documentation
@@ -819,9 +819,9 @@ EOF
 
 ## Related Skills
 
-- `ci:status` - Detailed CI check analysis for failing PRs
-- `test:review` - Deep test quality review
-- `repo:pr` - PR format conventions
-- `git:commit` - Commit format conventions
-- `github:prs` - PR health overview (batch analysis)
-- `rca:ci` - Root cause analysis when CI fails
+- `ci-status` - Detailed CI check analysis for failing PRs
+- `test-review` - Deep test quality review
+- `repo-pr` - PR format conventions
+- `git-commit` - Commit format conventions
+- `github-prs` - PR health overview (batch analysis)
+- `rca-ci` - Root cause analysis when CI fails

@@ -283,5 +283,5 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_IDS
 - **hypershift-cleanup**: TTL/label-based auto-cleanup of stale clusters
 
 For management-cluster health, operator logs, and control-plane pod debugging,
-see the general Kubernetes skills (`k8s:health`, `k8s:logs`, `k8s:pods`) in the
+see the general Kubernetes skills (`k8s-health`, `k8s-logs`, `k8s-pods`) in the
 rossoctl repo.

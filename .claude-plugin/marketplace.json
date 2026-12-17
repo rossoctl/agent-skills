@@ -5,7 +5,7 @@
     "email": "rosso@rossoctl.dev"
   },
   "metadata": {
-    "description": "Agent skills for GitHub PR review, prose style, local agent hosting, and HyperShift cluster lifecycle",
+    "description": "Agent skills for the rossoctl organization: GitHub PR review, local agent hosting, HyperShift cluster lifecycle, and the full rossoctl platform workflow suite (tdd, rca, ci, k8s, github, session, and more)",
     "version": "0.2.0"
   },
   "plugins": [
@@ -49,6 +49,342 @@
         "./skills/hypershift-cluster",
         "./skills/hypershift-debug",
         "./skills/hypershift-cleanup"
+      ]
+    },
+    {
+      "name": "auth",
+      "description": "Authentication and authorization patterns for Rossoctl services",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/auth",
+        "./skills/auth-keycloak-confidential-client",
+        "./skills/auth-mlflow-oidc-auth",
+        "./skills/auth-otel-oauth2-exporter"
+      ]
+    },
+    {
+      "name": "ci",
+      "description": "CI pipeline monitoring, status checks, and PR validation workflows",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ci",
+        "./skills/ci-monitoring",
+        "./skills/ci-status"
+      ]
+    },
+    {
+      "name": "cve",
+      "description": "CVE awareness — scan dependencies and code for vulnerabilities, audit docs for CVE leaks, plan responsible disclosure, block public leaks",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/cve",
+        "./skills/cve-brainstorm",
+        "./skills/cve-scan"
+      ]
+    },
+    {
+      "name": "design",
+      "description": "Architectural design workflows - research, propose, review, iterate",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/design",
+        "./skills/design-review"
+      ]
+    },
+    {
+      "name": "docs",
+      "description": "AI-assisted documentation review for Rossoctl PRs — structure, accuracy, links, conciseness",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/docs-review"
+      ]
+    },
+    {
+      "name": "genai",
+      "description": "GenAI observability and instrumentation patterns",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/genai",
+        "./skills/genai-semantic-conventions"
+      ]
+    },
+    {
+      "name": "git",
+      "description": "Git operations including worktrees, branching, and repository management",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/git",
+        "./skills/git-commit",
+        "./skills/git-rebase",
+        "./skills/git-status",
+        "./skills/git-worktree"
+      ]
+    },
+    {
+      "name": "github",
+      "description": "GitHub repository analysis - weekly reports, issue triage, PR health, CI trends",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/github",
+        "./skills/github-dependabot",
+        "./skills/github-issues",
+        "./skills/github-last-week",
+        "./skills/github-last-week-org",
+        "./skills/github-my-status",
+        "./skills/github-prs",
+        "./skills/github-streamer"
+      ]
+    },
+    {
+      "name": "graph-loop",
+      "description": "TDD iteration loop across 4 environments (local Kind, custom HyperShift, CI Kind, CI HyperShift) with test matrix tracking and log analysis",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/graph-loop"
+      ]
+    },
+    {
+      "name": "helm",
+      "description": "Helm chart development and debugging for Rossoctl",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/helm",
+        "./skills/helm-debug"
+      ]
+    },
+    {
+      "name": "istio",
+      "description": "Istio service mesh patterns for Rossoctl",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/istio",
+        "./skills/istio-ambient-waypoint",
+        "./skills/istio-mesh-selfheal"
+      ]
+    },
+    {
+      "name": "k8s",
+      "description": "Kubernetes debugging and troubleshooting skills. Debug pods, check logs, verify platform health.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/k8s",
+        "./skills/k8s-health",
+        "./skills/k8s-live-debugging",
+        "./skills/k8s-logs",
+        "./skills/k8s-pods"
+      ]
+    },
+    {
+      "name": "kind",
+      "description": "Manage Kind (Kubernetes in Docker) clusters for local Rossoctl development and testing.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/kind",
+        "./skills/kind-cluster"
+      ]
+    },
+    {
+      "name": "local",
+      "description": "Local development and testing workflows for Rossoctl. Full test suites for Kind and HyperShift.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/local",
+        "./skills/local-full-test",
+        "./skills/local-testing"
+      ]
+    },
+    {
+      "name": "meta",
+      "description": "Skills for improving and maintaining skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/meta",
+        "./skills/meta-write-docs"
+      ]
+    },
+    {
+      "name": "onboard",
+      "description": "Connect an orchestrated repo to rossoctl/rossoctl as the hub - clone, configure, apply standards",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/onboard",
+        "./skills/onboard-link",
+        "./skills/onboard-standards"
+      ]
+    },
+    {
+      "name": "openshift",
+      "description": "OpenShift-specific operations including routes, operators, and platform features",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/openshift",
+        "./skills/openshift-debug",
+        "./skills/openshift-routes",
+        "./skills/openshift-trusted-ca-bundle"
+      ]
+    },
+    {
+      "name": "orchestrate",
+      "description": "Enhance any repository with CI, tests, skills, and security through phased PRs - self-replicating",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/orchestrate",
+        "./skills/orchestrate-ci",
+        "./skills/orchestrate-plan",
+        "./skills/orchestrate-precommit",
+        "./skills/orchestrate-replicate",
+        "./skills/orchestrate-review",
+        "./skills/orchestrate-scan",
+        "./skills/orchestrate-security",
+        "./skills/orchestrate-tests"
+      ]
+    },
+    {
+      "name": "playwright-demo",
+      "description": "Record narrated demo videos of the Rossoctl platform using Playwright and OpenAI TTS",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/playwright-demo",
+        "./skills/playwright-demo-debug",
+        "./skills/playwright-research"
+      ]
+    },
+    {
+      "name": "rca",
+      "description": "Root cause analysis workflows - systematic investigation of failures",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rca",
+        "./skills/rca-ci",
+        "./skills/rca-hypershift",
+        "./skills/rca-kind"
+      ]
+    },
+    {
+      "name": "release",
+      "description": "Full release lifecycle for Rossoctl — alpha, RC iteration loop, GA, and patch releases with multi-repo coordination",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/release"
+      ]
+    },
+    {
+      "name": "repo",
+      "description": "Repository-specific conventions for PRs and issues",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/repo",
+        "./skills/repo-issue",
+        "./skills/repo-pr"
+      ]
+    },
+    {
+      "name": "rossoctl",
+      "description": "Deploy and manage Rossoctl platform, operator, agents, and tools on Kubernetes.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/rossoctl",
+        "./skills/rossoctl-agent",
+        "./skills/rossoctl-deploy",
+        "./skills/rossoctl-operator",
+        "./skills/rossoctl-ui-debug",
+        "./skills/rossoctl-weather-demo"
+      ]
+    },
+    {
+      "name": "sandbox",
+      "description": "Delegate tasks to a remote Claude Code or Hermes agent in an isolated Rossoctl OpenShell sandbox, with LLM access via LiteLLM",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/sandbox-teleport"
+      ]
+    },
+    {
+      "name": "session",
+      "description": "Claude Code session analytics - post stats to PRs/issues, extract to CSV",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/session",
+        "./skills/session-dashboard",
+        "./skills/session-extract",
+        "./skills/session-post",
+        "./skills/session-summary"
+      ]
+    },
+    {
+      "name": "skills",
+      "description": "Skill management - create, validate, and improve Claude Code skills",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skills",
+        "./skills/skills-retrospective",
+        "./skills/skills-scan",
+        "./skills/skills-validate",
+        "./skills/skills-write"
+      ]
+    },
+    {
+      "name": "tdd",
+      "description": "Test-driven development workflows for Rossoctl - CI, HyperShift, and Kind",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/tdd",
+        "./skills/tdd-ci",
+        "./skills/tdd-hypershift",
+        "./skills/tdd-kind",
+        "./skills/tdd-ui-hypershift"
+      ]
+    },
+    {
+      "name": "test",
+      "description": "Test writing, reviewing, and running for Rossoctl - smart router for test workflows",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/test",
+        "./skills/test-playwright",
+        "./skills/test-review",
+        "./skills/test-run-hypershift",
+        "./skills/test-run-kind",
+        "./skills/test-ui",
+        "./skills/test-ui-sandbox",
+        "./skills/test-write"
+      ]
+    },
+    {
+      "name": "testing",
+      "description": "Common kubectl commands for debugging Rossoctl components",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/testing-kubectl-debugging"
       ]
     }
   ]
