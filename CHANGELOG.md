@@ -6,8 +6,16 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Added
 
+- `docs-plain-english`: new plugin and skill. Writes and rewrites prose in
+  ASD-STE100 Simplified Technical English and removes "Claudish" vocabulary.
+  Covers Markdown docs, presentation decks, PDFs, blog posts, PR bodies, chat
+  replies and docstrings. Merges the rule lists from `rossoctl/rossoctl`,
+  `context-guru` and `eventing-lab` into one skill. Marketplace version
+  0.1.0 → 0.2.0.
 - `github-pr-review`: claims check (§3.11) and opportunistic head-vs-base
   behavioral probes (§3.12). Findings require a concrete case, probes run only
   with tooling already present (never installed mid-review), and the review

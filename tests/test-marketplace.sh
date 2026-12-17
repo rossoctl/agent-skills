@@ -7,8 +7,10 @@ MARKETPLACE="$ROOT/.claude-plugin/marketplace.json"
 jq -e '
   .name == "rossoctl-agent-skills"
   and ([.plugins[].name] | sort) ==
-    ["byo-rossoctl-cortex", "github-pr-review", "hypershift"]
+    ["byo-rossoctl-cortex", "docs-plain-english", "github-pr-review", "hypershift"]
   and all(.plugins[]; .source == "./" and .strict == false)
+  and ([.plugins[] | select(.name == "docs-plain-english") | .skills] ==
+    [["./skills/docs-plain-english"]])
   and ([.plugins[] | select(.name == "github-pr-review") | .skills] ==
     [["./skills/github-pr-review"]])
   and ([.plugins[] | select(.name == "byo-rossoctl-cortex") | .skills] ==

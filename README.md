@@ -1,7 +1,7 @@
 # rossoctl Agent Skills
 
-Agent Skills for GitHub PR review, local agent hosting, and HyperShift cluster
-lifecycle management. Each skill teaches an AI agent how to perform a specific
+Agent Skills for GitHub PR review, prose style, local agent hosting, and HyperShift
+cluster lifecycle management. Each skill teaches an AI agent how to perform a specific
 task using shell scripts and structured instructions.
 
 Built to the [Agent Skills specification](https://agentskills.io/specification).
@@ -10,6 +10,7 @@ Built to the [Agent Skills specification](https://agentskills.io/specification).
 
 | Skill | Description |
 |-------|-------------|
+| [docs-plain-english](skills/docs-plain-english/) | Write and rewrite prose in ASD-STE100 Simplified Technical English; removes "Claudish" vocabulary. Covers docs, presentation decks, PDFs, blog posts, PRs, chat replies and docstrings |
 | [github-pr-review](skills/github-pr-review/) | Automated PR review: conventions, security, CI status, inline comments |
 | [byo-rossoctl-cortex](skills/byo-rossoctl-cortex/) | Bring up a local rossoctl cortex (AuthBridge plugin pipeline) to host an agent; per-agent LiteLLM budget tracking isolated by env var |
 | [hypershift](skills/hypershift/) | Full HyperShift (hosted OpenShift on AWS) cluster lifecycle across 7 skills — setup, preflight, quotas, create/destroy, debug, TTL-based cleanup; also needs `aws`, `oc`, `ansible` |
@@ -23,7 +24,13 @@ Built to the [Agent Skills specification](https://agentskills.io/specification).
 /plugin install <plugin-name>@rossoctl-agent-skills
 ```
 
-Available plugins are `github-pr-review`, `byo-rossoctl-cortex`, and `hypershift`.
+Available plugins are `docs-plain-english`, `github-pr-review`, `byo-rossoctl-cortex`, and
+`hypershift`. For the prose style skill:
+
+```
+/plugin install docs-plain-english@rossoctl-agent-skills
+```
+
 For a standalone PR review:
 
 ```
