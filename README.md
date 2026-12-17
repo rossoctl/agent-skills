@@ -8,10 +8,11 @@ Built to the [Agent Skills specification](https://agentskills.io/specification).
 
 ## Skills
 
-The marketplace publishes **32 plugins**. Each plugin groups one skill family; install a family with `/plugin install <name>@rossoctl-agent-skills`.
+The marketplace publishes **33 plugins**. Each plugin groups one skill family; install a family with `/plugin install <name>@rossoctl-agent-skills`.
 
 | Plugin | Description |
 |-------|-------------|
+| [docs-plain-english](skills/docs-plain-english/) | Write and rewrite prose in ASD-STE100 Simplified Technical English; removes "Claudish" vocabulary — docs, decks, PDFs, blogs, PRs, chat, docstrings (1 skill) |
 | [github-pr-review](skills/github-pr-review/) | Automated PR review — conventions, security, CI status, inline comments (1 skill) |
 | [byo-rossoctl-cortex](skills/byo-rossoctl-cortex/) | Bring up a local rossoctl cortex (AuthBridge plugin pipeline) to host an agent, with per-agent LiteLLM budget tracking (1 skill) |
 | [hypershift](skills/hypershift/) | Full HyperShift (hosted OpenShift on AWS) cluster lifecycle: setup, preflight, quotas, create/destroy, debug, and TTL-based cleanup (7 skills) |
@@ -38,7 +39,7 @@ The marketplace publishes **32 plugins**. Each plugin groups one skill family; i
 | [release](skills/release/) | Full release lifecycle for Rossoctl — alpha, RC iteration loop, GA, and patch releases with multi-repo coordination (1 skill) |
 | [repo](skills/repo/) | Repository-specific conventions for PRs and issues (3 skills) |
 | [rossoctl](skills/rossoctl/) | Deploy and manage Rossoctl platform, operator, agents, and tools on Kubernetes. (6 skills) |
-| [sandbox](skills/sandbox-teleport/) | sandbox skills (1 skill) |
+| [sandbox](skills/sandbox-teleport/) | Delegate tasks to a remote Claude Code or Hermes agent in an isolated Rossoctl OpenShell sandbox, with LLM access via LiteLLM (1 skill) |
 | [session](skills/session/) | Claude Code session analytics - post stats to PRs/issues, extract to CSV (5 skills) |
 | [skills](skills/skills/) | Skill management - create, validate, and improve Claude Code skills (5 skills) |
 | [tdd](skills/tdd/) | Test-driven development workflows for Rossoctl - CI, HyperShift, and Kind (5 skills) |

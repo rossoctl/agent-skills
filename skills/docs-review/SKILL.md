@@ -17,7 +17,7 @@ flowchart TD
 
 AI-assisted review of documentation changes in Rossoctl PRs. Checks structure, accuracy, links,
 conciseness, and consistency against the "Contributing Documentation" section of
-[CONTRIBUTING.md](../../../CONTRIBUTING.md#contributing-documentation), the authoritative standard,
+[CONTRIBUTING.md](https://github.com/rossoctl/rossoctl/blob/main/CONTRIBUTING.md#contributing-documentation), the authoritative standard,
 and the `meta-write-docs` skill that applies it. Use alongside the automated `Docs CI` workflow
 (markdownlint, lychee) for comprehensive coverage.
 

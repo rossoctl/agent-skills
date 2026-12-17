@@ -63,7 +63,7 @@ description: One-line description (what it does, not how)
 ---
 ```
 
-Use colon notation in `name:` field. Directory name must match.
+Use hyphen notation in the `name:` field. Directory name must match.
 
 ## Content Guidelines
 
@@ -231,7 +231,7 @@ Every task should reference its parent planning document:
 Before committing a new skill:
 
 - [ ] Frontmatter has `name` and `description`
-- [ ] Directory uses colon notation
+- [ ] Directory uses hyphen notation
 - [ ] Name in frontmatter matches directory name
 - [ ] TOC included if over 50 lines
 - [ ] Commands are copy-pasteable

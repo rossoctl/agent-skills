@@ -10,7 +10,7 @@ Output is organized per worktree/branch under /tmp/rossoctl/tdd/<worktree>/<bran
 
 Usage:
     python3 ${CLAUDE_PLUGIN_ROOT}/skills/tdd/scripts/tdd-debug-diagram.py \\
-        --template .claude/skills/tdd/tdd-workflow.mmd \\
+        --template ${CLAUDE_PLUGIN_ROOT}/skills/tdd/tdd-workflow.mmd \\
         --current-node TDDCI \\
         --edge-counts '{"TDDCI->HS": 2, "HS->REVIEWS": 1}' \\
         --worktree fix-652 --branch fix/keycloak-652 \\

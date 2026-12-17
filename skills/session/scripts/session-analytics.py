@@ -714,7 +714,8 @@ def phase_mermaid(args):
     else:
         # Try to infer from the script location
         script_dir = Path(__file__).resolve().parent
-        skills_dir = str(script_dir.parent / "skills")
+        # <repo>/skills/session/scripts -> <repo>/skills
+        skills_dir = str(script_dir.parent.parent)
 
     if not os.path.isdir(skills_dir):
         print(f"WARNING: skills directory not found: {skills_dir}", file=sys.stderr)

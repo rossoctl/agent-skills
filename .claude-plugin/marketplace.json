@@ -6,9 +6,18 @@
   },
   "metadata": {
     "description": "Agent skills for the rossoctl organization: GitHub PR review, local agent hosting, HyperShift cluster lifecycle, and the full rossoctl platform workflow suite (tdd, rca, ci, k8s, github, session, and more)",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
+    {
+      "name": "docs-plain-english",
+      "description": "Write and rewrite prose in ASD-STE100 Simplified Technical English and remove \"Claudish\" vocabulary — docs, decks, PDFs, blogs, PRs, chat, docstrings",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/docs-plain-english"
+      ]
+    },
     {
       "name": "github-pr-review",
       "description": "Automated PR review — conventions, security, CI status, inline comments",
@@ -307,7 +316,7 @@
     },
     {
       "name": "sandbox",
-      "description": "sandbox skills",
+      "description": "Delegate tasks to a remote Claude Code or Hermes agent in an isolated Rossoctl OpenShell sandbox, with LLM access via LiteLLM",
       "source": "./",
       "strict": false,
       "skills": [

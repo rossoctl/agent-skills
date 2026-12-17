@@ -116,7 +116,7 @@ done
 
 Check for issues:
 - Frontmatter name/directory mismatches
-- Old-style references (dashes instead of colons)
+- Old-style references (colons instead of hyphens)
 - Missing Related Skills sections
 - Chained commands in sandbox skills (breaks auto-approve)
 
@@ -138,7 +138,7 @@ For each existing skill, assess:
 | Actionability | Commands are copy-pasteable, not just documentation |
 | Length | 80-200 lines (300 max). Split if too long |
 | Freshness | Commands and paths still match current repo structure |
-| Cross-links | Related Skills use colon notation and link to real skills |
+| Cross-links | Related Skills use hyphen notation and link to real skills |
 | Auto-approve | Sandbox commands match settings.json patterns |
 | Mermaid diagram | Workflow/router skills have embedded diagram matching textual flow |
 | Dev docs consistency | Claims in `docs/developer/claude-code-skills.md` match actual skill behavior |

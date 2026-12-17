@@ -61,4 +61,4 @@ Then work in the worktree, validate, and create a PR.
 
 ## Developer Guide
 
-See [docs/developer/claude-code-skills.md](../../docs/developer/claude-code-skills.md) for the full guide on why skills exist, how the system works, and best practices.
+See [docs/_internal/developer/claude-code-skills.md](https://github.com/rossoctl/rossoctl/blob/main/docs/_internal/developer/claude-code-skills.md) for the full guide on why skills exist, how the system works, and best practices.

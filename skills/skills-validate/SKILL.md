@@ -16,7 +16,7 @@ description: Validate skill files meet the standard format and naming convention
 ### Required
 
 - [ ] **Frontmatter**: Has `name:` and `description:` fields
-- [ ] **Colon naming**: `name:` uses colon notation (e.g., `tdd-ci` not `tdd-ci`)
+- [ ] **Naming**: `name:` uses hyphen notation (e.g., `tdd-ci` not `tdd:ci`)
 - [ ] **Directory match**: Directory name matches frontmatter `name:` field
 - [ ] **Title**: Has `# Skill Name` as first heading
 - [ ] **When to Use**: Has "When to Use" or "Overview" section
